@@ -2,6 +2,7 @@ name: wellerman
 
 services:
   bot:
+    image: ghcr.io/almestra/wellerman-bot:latest
     build: .
     init: true
     restart: unless-stopped
