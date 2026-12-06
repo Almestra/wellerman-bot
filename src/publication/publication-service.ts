@@ -36,7 +36,10 @@ export class PublicationService {
   async publishNewArticles(): Promise<void> {
     for (const feed of this.repository.listFeeds()) {
       const result = await this.readFeed(feed.url);
-      if (!result.ok) continue;
+      if (!result.ok) {
+        console.warn(`Could not read feed ${feed.url}: ${result.reason}`);
+        continue;
+      }
 
       for (const article of oldestFirst(result.articles)) {
         const isNew = this.repository.markSeen(feed.url, article.id);
